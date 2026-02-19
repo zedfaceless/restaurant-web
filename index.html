@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSTERIA — Fine Italian Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=Outfit:wght@300;400;500&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0c0a09;
+      --dark: #131110;
+      --card: #1a1614;
+      --burgundy: #222018;
+      --burgundy-light: #2e2c26;
+      --burgundy-pale: #161510;
+      --amber: #d4821a;
+      --amber-light: #e8a040;
+      --amber-glow: rgba(212,130,26,0.08);
+      --cream: #f5edd8;
+      --parchment: #ede0c0;
+      --warm-white: #fdfaf4;
+      --text-muted: #6a5a48;
+      --text-dim: #3a2e24;
+      --border: rgba(212,130,26,0.12);
+      --border-light: rgba(245,237,216,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    * { cursor: default; }
+
+    /* Grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 72px;
+      transition: padding .4s, background .4s, border-color .4s;
+    }
+    nav.scrolled {
+      padding: 18px 72px;
+      background: rgba(12,10,9,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+    .nav-logo-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.48rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-top: 4px;
+      font-weight: 300;
+    }
+    .nav-links {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.5);
+      text-decoration: none;
+      transition: color .3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 50%; right: 50%;
+      height: 1px;
+      background: var(--amber);
+      transition: left .3s, right .3s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { left: 0; right: 0; }
+    .nav-right { display: flex; gap: 14px; align-items: center; }
+    .nav-tel {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: rgba(245,237,216,.4);
+      font-weight: 300;
+    }
+    .btn-reserve {
+      padding: 12px 28px;
+      background: var(--amber);
+      color: var(--black);
+      border: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-reserve:hover { background: var(--amber-light); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.38) saturate(.75);
+      transform: scale(1.04);
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(12,10,9,1) 0%,
+        rgba(12,10,9,0.6) 30%,
+        rgba(12,10,9,0.1) 60%,
+        transparent 100%
+      );
+    }
+    .hero-gradient-side {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(12,10,9,0.85) 0%,
+        transparent 55%
+      );
+    }
+
+    /* Candle glow */
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,130,26,0.12) 0%, transparent 70%);
+      bottom: -100px; left: 10%;
+      pointer-events: none;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 72px 100px;
+      max-width: 680px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp .9s .3s forwards;
+    }
+    .tag-line { width: 40px; height: 1px; background: var(--amber); }
+    .tag-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 300;
+    }
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.5rem, 7vw, 7.5rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s .5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--amber);
+      display: block;
+    }
+    .hero-desc {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(245,237,216,.5);
+      margin-bottom: 48px;
+      max-width: 420px;
+      opacity: 0;
+      animation: fadeUp 1s .7s forwards;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 1s .9s forwards;
+    }
+    .btn-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 38px;
+      background: var(--amber);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      transition: background .3s, gap .3s;
+    }
+    .btn-amber:hover { background: var(--amber-light); gap: 18px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border: 1px solid rgba(245,237,216,.15);
+      color: rgba(245,237,216,.6);
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: border-color .3s, color .3s;
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* Right side hero info */
+    .hero-right-info {
+      position: absolute;
+      right: 72px;
+      bottom: 100px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-end;
+      opacity: 0;
+      animation: fadeUp 1s 1.1s forwards;
+    }
+    .hero-info-item { text-align: right; }
+    .hi-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.3);
+      margin-bottom: 4px;
+    }
+    .hi-val {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--cream);
+    }
+    .hi-divider {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(212,130,26,.3), transparent);
+      align-self: flex-end;
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1s 1.3s forwards;
+    }
+    .scroll-mouse {
+      width: 22px; height: 34px;
+      border: 1px solid rgba(245,237,216,.2);
+      border-radius: 100px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-dot {
+      width: 3px; height: 6px;
+      background: var(--amber);
+      border-radius: 100px;
+      animation: scrollBounce 1.8s infinite;
+    }
+    .scroll-label {
+      font-size: 0.5rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.3);
+    }
+
+
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 120px 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .about-eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .about-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--amber); }
+    .about-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .about-title em { font-style: italic; color: var(--amber); }
+    .about-text {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: rgba(245,237,216,.45);
+      margin-bottom: 40px;
+    }
+    .about-facts { display: flex; gap: 40px; }
+    .fact { border-left: 2px solid var(--amber); padding-left: 20px; }
+    .fact-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .fact-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.35);
+    }
+    .about-right {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: brightness(.8) saturate(.8);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -32px; left: -32px;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      filter: brightness(.7) saturate(.7);
+      border: 4px solid var(--black);
+    }
+    .about-badge {
+      position: absolute;
+      top: 32px; right: -24px;
+      background: var(--amber);
+      padding: 22px 26px;
+      text-align: center;
+    }
+    .ab-year {
+      font-family: 'Fraunces', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .ab-label {
+      font-size: 0.52rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(10,10,9,.6);
+    }
+
+    /* ── MENU ── */
+    .menu {
+      padding: 120px 72px;
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+    .m-eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .m-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--amber); }
+    .m-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .m-title em { font-style: italic; color: var(--amber); }
+    .m-link {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.4);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color .3s, gap .3s;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+    .m-link:hover { color: var(--amber); gap: 16px; border-color: var(--amber); }
+    .m-link::after { content: '→'; }
+
+    /* Menu tabs */
+    .menu-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .m-tab {
+      padding: 12px 28px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: rgba(245,237,216,.35);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: color .3s, border-color .3s;
+      margin-bottom: -1px;
+    }
+    .m-tab.active { color: var(--amber); border-color: var(--amber); }
+    .m-tab:hover { color: var(--cream); }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .menu-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px 32px;
+      border: 1px solid var(--border);
+      transition: background .3s, border-color .3s;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--amber-glow);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .menu-item:hover { border-color: rgba(212,130,26,.3); }
+    .menu-item:hover::before { opacity: 1; }
+    .mi-img {
+      width: 80px; height: 80px;
+      object-fit: cover;
+      filter: brightness(.8) saturate(.8);
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+    .mi-content { flex: 1; position: relative; z-index: 1; }
+    .mi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .mi-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .mi-price {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--amber);
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+    .mi-desc {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(245,237,216,.4);
+      margin-bottom: 10px;
+    }
+    .mi-tags { display: flex; gap: 6px; }
+    .mi-tag {
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.52rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.3);
+    }
+    .mi-tag.special { border-color: rgba(212,130,26,.3); color: var(--amber); }
+
+    /* ── EXPERIENCE ── */
+    .experience {
+      padding: 120px 72px;
+      background: var(--black);
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+    }
+    .exp-card {
+      padding: 52px 44px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      transition: border-color .4s;
+    }
+    .exp-card:hover { border-color: rgba(212,130,26,.35); }
+    .exp-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transition: transform .5s;
+    }
+    .exp-card:hover::after { transform: scaleX(1); }
+    .ec-num {
+      font-family: 'Fraunces', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(212,130,26,.1);
+      line-height: 1;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .ec-icon {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .ec-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+    .ec-desc {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: rgba(245,237,216,.4);
+    }
+
+    /* ── GALLERY ── */
+    .gallery {
+      padding: 0 72px 120px;
+      background: var(--black);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+    }
+    .g-cell {
+      overflow: hidden;
+      position: relative;
+      cursor: none;
+    }
+    .g-cell.tall { grid-row: span 2; }
+    .g-cell img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.25,.46,.45,.94), filter .5s;
+      filter: brightness(.75) saturate(.75);
+    }
+    .g-cell:hover img { transform: scale(1.06); filter: brightness(.65) saturate(.65); }
+    .g-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,10,9,.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .g-cell:hover .g-cell-overlay { opacity: 1; }
+    .g-cell-label {
+      font-family: 'Fraunces', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    /* ── RESERVATION ── */
+    .reservation {
+      padding: 120px 72px;
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .res-eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .res-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--amber); }
+    .res-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .res-title em { font-style: italic; color: var(--amber); }
+    .res-desc {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: rgba(245,237,216,.4);
+      margin-bottom: 40px;
+    }
+    .res-hours { display: flex; flex-direction: column; gap: 14px; }
+    .rh-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rh-day {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.4);
+    }
+    .rh-time {
+      font-family: 'Fraunces', serif;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+    .rh-status {
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .rh-open { background: rgba(0,200,100,.1); color: #00c864; border: 1px solid rgba(0,200,100,.2); }
+    .rh-closed { background: rgba(200,0,0,.08); color: rgba(245,237,216,.3); border: 1px solid rgba(200,0,0,.1); }
+
+    /* Reservation Form */
+    .res-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.35);
+    }
+    .form-input, .form-select {
+      padding: 14px 18px;
+      background: rgba(245,237,216,.04);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color .3s, background .3s;
+    }
+    .form-input::placeholder { color: rgba(245,237,216,.2); }
+    .form-input:focus, .form-select:focus {
+      border-color: rgba(212,130,26,.4);
+      background: rgba(212,130,26,.04);
+    }
+    .form-select option { background: var(--dark); }
+    .form-textarea {
+      padding: 14px 18px;
+      background: rgba(245,237,216,.04);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      resize: none;
+      height: 90px;
+      transition: border-color .3s;
+    }
+    .form-textarea::placeholder { color: rgba(245,237,216,.2); }
+    .form-textarea:focus { border-color: rgba(212,130,26,.4); }
+    .btn-submit {
+      padding: 16px;
+      background: var(--amber);
+      border: none;
+      color: var(--black);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background .3s;
+    }
+    .btn-submit:hover { background: var(--amber-light); }
+    .form-note {
+      font-size: 0.65rem;
+      color: rgba(245,237,216,.25);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 120px 72px;
+      background: var(--burgundy-pale);
+      border-top: 1px solid var(--border);
+    }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .test-card {
+      padding: 44px 40px;
+      border: 1px solid rgba(212,130,26,.1);
+      position: relative;
+      transition: border-color .4s, transform .4s;
+      background: rgba(245,237,216,.02);
+    }
+    .test-card:hover { border-color: rgba(212,130,26,.3); transform: translateY(-6px); }
+    .test-quote {
+      font-family: 'Fraunces', serif;
+      font-size: 5rem;
+      color: rgba(212,130,26,.12);
+      position: absolute;
+      top: 16px; left: 28px;
+      line-height: 1;
+    }
+    .test-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .t-star { color: var(--amber); font-size: 0.75rem; }
+    .test-text {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: rgba(245,237,216,.6);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .test-author { display: flex; align-items: center; gap: 14px; }
+    .test-avatar {
+      width: 42px; height: 42px;
+      background: #2a2620;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .test-name { font-size: 0.82rem; font-weight: 500; margin-bottom: 3px; }
+    .test-loc {
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 80px 72px 40px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .f-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .f-logo-sub {
+      font-size: 0.48rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .f-desc {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(245,237,216,.3);
+      margin-bottom: 28px;
+    }
+    .f-socials { display: flex; gap: 10px; }
+    .f-soc {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,237,216,.3);
+      text-decoration: none;
+      font-size: 0.65rem;
+      transition: all .3s;
+    }
+    .f-soc:hover { border-color: var(--amber); color: var(--amber); }
+    .f-col h4 {
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 22px;
+    }
+    .f-col ul { list-style: none; }
+    .f-col li { margin-bottom: 12px; }
+    .f-col a {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(245,237,216,.35);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .f-col a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .f-copy {
+      font-size: 0.6rem;
+      color: rgba(245,237,216,.2);
+      letter-spacing: 0.1em;
+    }
+    .f-copy span { color: var(--amber); }
+    .f-awards { display: flex; gap: 10px; }
+    .f-award {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: rgba(245,237,216,.2);
+      text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: .6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(8px); opacity: .3; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .rd1 { transition-delay: .1s; }
+    .rd2 { transition-delay: .2s; }
+    .rd3 { transition-delay: .3s; }
+  </style>
+</head>
+<body>
+
+
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    OSTERIA
+    <span class="nav-logo-sub">Fine Italian Dining</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Gallery</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tel">+1 (555) 204-8890</span>
+    <a href="#reservation" class="btn-reserve">Reserve a Table</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80" alt="Restaurant" />
+    <div class="hero-gradient"></div>
+    <div class="hero-gradient-side"></div>
+  </div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="tag-line"></div>
+      <span class="tag-text">Est. 1994 · Florence, Italy</span>
+    </div>
+    <h1 class="hero-title">
+      Where Every<br>Meal Becomes<br><em>Memory</em>
+    </h1>
+    <p class="hero-desc">
+      An intimate celebration of Italian tradition — where heritage recipes meet the finest seasonal ingredients, served in a space that breathes warmth and welcome.
+    </p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-amber">Explore Menu →</a>
+      <a href="#reservation" class="btn-ghost">Reserve a Table</a>
+    </div>
+  </div>
+
+  <div class="hero-right-info">
+    <div class="hero-info-item">
+      <div class="hi-label">Tonight's Hours</div>
+      <div class="hi-val">5:30 — 11:00 PM</div>
+    </div>
+    <div class="hi-divider"></div>
+    <div class="hero-info-item">
+      <div class="hi-label">Dress Code</div>
+      <div class="hi-val">Smart Casual</div>
+    </div>
+    <div class="hi-divider"></div>
+    <div class="hero-info-item">
+      <div class="hi-label">Michelin Stars</div>
+      <div class="hi-val">★ ★</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-left reveal">
+    <div class="about-eyebrow">Our Story</div>
+    <h2 class="about-title">A tradition of <em>excellence</em> since 1994</h2>
+    <p class="about-text">
+      Born from a family kitchen in Tuscany, Osteria has spent three decades perfecting the art of Italian hospitality. Every dish tells a story — of land, of season, and of the generations who passed their secrets down to us.
+    </p>
+    <div class="about-facts">
+      <div class="fact">
+        <div class="fact-num">30+</div>
+        <div class="fact-label">Years of Service</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">★★</div>
+        <div class="fact-label">Michelin Stars</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">12k</div>
+        <div class="fact-label">Happy Guests / Year</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right reveal rd1">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=700&q=80" alt="Chef" />
+    <img class="about-img-accent" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Dish" />
+    <div class="about-badge">
+      <div class="ab-year">★★</div>
+      <div class="ab-label">Michelin Guide</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <div class="m-eyebrow">What We Serve</div>
+      <h2 class="m-title">Our <em>Menu</em></h2>
+    </div>
+    <a href="#" class="m-link">Full Menu PDF</a>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="m-tab active" data-tab="antipasti">Antipasti</button>
+    <button class="m-tab" data-tab="pasta">Pasta & Risotto</button>
+    <button class="m-tab" data-tab="secondi">Secondi</button>
+    <button class="m-tab" data-tab="dolci">Dolci</button>
+    <button class="m-tab" data-tab="vini">Vini</button>
+  </div>
+
+  <div class="menu-panel active" id="tab-antipasti">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80" alt="Bruschetta" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Bruschetta al Pomodoro</div>
+            <div class="mi-price">$18</div>
+          </div>
+          <p class="mi-desc">Toasted sourdough, heirloom tomatoes, fresh basil, aged balsamic, Sicilian olive oil.</p>
+          <div class="mi-tags"><span class="mi-tag">Vegetarian</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1551183053-bf91798d765d?w=200&q=80" alt="Burrata" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Burrata con Prosciutto</div>
+            <div class="mi-price">$26</div>
+          </div>
+          <p class="mi-desc">Pugliese burrata, 24-month prosciutto di Parma, fig mostarda, wild rocket.</p>
+          <div class="mi-tags"><span class="mi-tag special">Chef's Pick</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=200&q=80" alt="Carpaccio" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Carpaccio di Manzo</div>
+            <div class="mi-price">$32</div>
+          </div>
+          <p class="mi-desc">Paper-thin wagyu beef, shaved Parmigiano Reggiano, capers, lemon, truffle oil.</p>
+          <div class="mi-tags"><span class="mi-tag special">Signature</span><span class="mi-tag">Gluten Free</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=200&q=80" alt="Soup" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Ribollita Toscana</div>
+            <div class="mi-price">$22</div>
+          </div>
+          <p class="mi-desc">Classic Tuscan bread soup with cannellini beans, cavolo nero, rosemary, aged Pecorino.</p>
+          <div class="mi-tags"><span class="mi-tag">Vegetarian</span><span class="mi-tag">Seasonal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-pasta">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=200&q=80" alt="Pasta" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Tagliatelle al Ragù</div>
+            <div class="mi-price">$38</div>
+          </div>
+          <p class="mi-desc">Handmade egg tagliatelle, slow-braised beef ragù, 72-hour Bolognese, aged Parmigiano.</p>
+          <div class="mi-tags"><span class="mi-tag special">Chef's Pick</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=200&q=80" alt="Risotto" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Risotto al Tartufo Nero</div>
+            <div class="mi-price">$52</div>
+          </div>
+          <p class="mi-desc">Carnaroli rice, fresh black truffle, Acquerello saffron, aged Parmigiano, Piedmontese butter.</p>
+          <div class="mi-tags"><span class="mi-tag special">Signature</span><span class="mi-tag">Vegetarian</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-secondi">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200&q=80" alt="Steak" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Bistecca alla Fiorentina</div>
+            <div class="mi-price">$95</div>
+          </div>
+          <p class="mi-desc">28-day dry-aged Chianina T-bone, rosemary, garlic, Tuscan EVOO. Served for two.</p>
+          <div class="mi-tags"><span class="mi-tag special">For Two</span><span class="mi-tag">Gluten Free</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200&q=80" alt="Fish" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Branzino all'Acqua Pazza</div>
+            <div class="mi-price">$58</div>
+          </div>
+          <p class="mi-desc">Wild sea bass, San Marzano tomatoes, Castelvetrano olives, capers, white wine.</p>
+          <div class="mi-tags"><span class="mi-tag">Gluten Free</span><span class="mi-tag">Seasonal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-dolci">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=200&q=80" alt="Tiramisu" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Tiramisù della Casa</div>
+            <div class="mi-price">$18</div>
+          </div>
+          <p class="mi-desc">Our house recipe since 1994. Mascarpone, Savoiardi, Illy espresso, aged Marsala.</p>
+          <div class="mi-tags"><span class="mi-tag special">Classic</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=80" alt="Panna Cotta" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Panna Cotta al Miele</div>
+            <div class="mi-price">$16</div>
+          </div>
+          <p class="mi-desc">Vanilla panna cotta, Sicilian wildflower honey, salted caramel, toasted hazelnuts.</p>
+          <div class="mi-tags"><span class="mi-tag">Gluten Free</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="tab-vini">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=200&q=80" alt="Wine" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Barolo DOCG 2018</div>
+            <div class="mi-price">$145</div>
+          </div>
+          <p class="mi-desc">Giacomo Conterno, Serralunga d'Alba. Full-bodied, complex, exceptional structure.</p>
+          <div class="mi-tags"><span class="mi-tag special">Sommelier's Choice</span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img class="mi-img" src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=200&q=80" alt="Champagne" />
+        <div class="mi-content">
+          <div class="mi-top">
+            <div class="mi-name">Franciacorta Brut NV</div>
+            <div class="mi-price">$88</div>
+          </div>
+          <p class="mi-desc">Ca' del Bosco, Lombardy. Italy's finest sparkling, brioche notes, elegant persistent finish.</p>
+          <div class="mi-tags"><span class="mi-tag">By Glass Available</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="reveal">
+    <div class="about-eyebrow" style="font-size:.58rem;letter-spacing:.5em;text-transform:uppercase;color:var(--amber);margin-bottom:18px;display:flex;align-items:center;gap:14px;">
+      <span style="display:block;width:32px;height:1px;background:var(--amber)"></span>
+      The Osteria Experience
+    </div>
+    <h2 style="font-family:'Fraunces',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;line-height:1;">
+      More than a <em style="font-style:italic;color:var(--amber)">meal</em>
+    </h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="ec-num">01</div>
+      <span class="ec-icon">🍷</span>
+      <h3 class="ec-title">Wine Cellar</h3>
+      <p class="ec-desc">Over 600 labels from the finest Italian estates — curated by our resident sommelier with 20 years in the field.</p>
+    </div>
+    <div class="exp-card reveal rd1">
+      <div class="ec-num">02</div>
+      <span class="ec-icon">🎼</span>
+      <h3 class="ec-title">Live Music</h3>
+      <p class="ec-desc">Every Friday and Saturday evening, enjoy live jazz and classical guitar — the perfect backdrop to your evening.</p>
+    </div>
+    <div class="exp-card reveal rd2">
+      <div class="ec-num">03</div>
+      <span class="ec-icon">🕯️</span>
+      <h3 class="ec-title">Private Dining</h3>
+      <p class="ec-desc">Our intimate Sala Privata accommodates up to 14 guests — perfect for celebrations, proposals, and corporate dinners.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gallery-grid">
+    <div class="g-cell tall reveal">
+      <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80" alt="Interior" />
+      <div class="g-cell-overlay"><span class="g-cell-label">The Dining Room</span></div>
+    </div>
+    <div class="g-cell reveal rd1">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80" alt="Food" />
+      <div class="g-cell-overlay"><span class="g-cell-label">Kitchen Art</span></div>
+    </div>
+    <div class="g-cell reveal rd2">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Chef" />
+      <div class="g-cell-overlay"><span class="g-cell-label">Our Chef</span></div>
+    </div>
+    <div class="g-cell reveal rd1">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Ambiance" />
+      <div class="g-cell-overlay"><span class="g-cell-label">Evening Ambiance</span></div>
+    </div>
+    <div class="g-cell reveal rd2">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&q=80" alt="Wine" />
+      <div class="g-cell-overlay"><span class="g-cell-label">The Wine Cellar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="res-left reveal">
+    <div class="res-eyebrow">Book Your Evening</div>
+    <h2 class="res-title">Reserve<br>Your <em>Table</em></h2>
+    <p class="res-desc">We recommend reserving at least 48 hours in advance. For parties of 6 or more, please call us directly.</p>
+    <div class="res-hours">
+      <div class="rh-item">
+        <span class="rh-day">Monday — Thursday</span>
+        <span class="rh-time">5:30 — 10:00 PM</span>
+        <span class="rh-status rh-open">Open</span>
+      </div>
+      <div class="rh-item">
+        <span class="rh-day">Friday — Saturday</span>
+        <span class="rh-time">5:00 — 11:30 PM</span>
+        <span class="rh-status rh-open">Open</span>
+      </div>
+      <div class="rh-item">
+        <span class="rh-day">Sunday</span>
+        <span class="rh-time">12:00 — 9:00 PM</span>
+        <span class="rh-status rh-open">Open</span>
+      </div>
+    </div>
+  </div>
+  <div class="reveal rd1">
+    <form class="res-form" onsubmit="return false;">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Marco" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Rossi" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="marco@example.com" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <select class="form-select">
+            <option>5:30 PM</option>
+            <option>6:00 PM</option>
+            <option>6:30 PM</option>
+            <option>7:00 PM</option>
+            <option>7:30 PM</option>
+            <option>8:00 PM</option>
+            <option>8:30 PM</option>
+            <option>9:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Party Size</label>
+          <select class="form-select">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6+ Guests (Call Us)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Occasion</label>
+          <select class="form-select">
+            <option>Regular Dining</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Proposal</option>
+            <option>Business Dinner</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Special Requests</label>
+        <textarea class="form-textarea" placeholder="Dietary requirements, allergies, seating preferences..."></textarea>
+      </div>
+      <button class="btn-submit" type="submit">Confirm Reservation</button>
+      <p class="form-note">You will receive a confirmation email within 2 hours. Cancellations must be made 24 hours in advance.</p>
+    </form>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal" style="text-align:center;margin-bottom:0;">
+    <div style="font-size:.58rem;letter-spacing:.5em;text-transform:uppercase;color:var(--amber);margin-bottom:18px;">Guest Reviews</div>
+    <h2 style="font-family:'Fraunces',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;">What Our <em style="font-style:italic;color:var(--amber)">Guests Say</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-quote">"</div>
+      <div class="test-stars">
+        <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
+      </div>
+      <p class="test-text">A truly transcendent evening. The tagliatelle al ragù was the finest pasta I've eaten outside of Bologna itself. The service was attentive without being intrusive — a rare gift.</p>
+      <div class="test-author">
+        <div class="test-avatar">E</div>
+        <div>
+          <div class="test-name">Eleanor Whitfield</div>
+          <div class="test-loc">London, UK</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal rd1">
+      <div class="test-quote">"</div>
+      <div class="test-stars">
+        <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
+      </div>
+      <p class="test-text">We celebrated our 25th anniversary here and it was perfect in every way. The private dining room, the Barolo pairing, the tiramisù — nothing was short of extraordinary.</p>
+      <div class="test-author">
+        <div class="test-avatar">J</div>
+        <div>
+          <div class="test-name">James & Claire Fontaine</div>
+          <div class="test-loc">Paris, France</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal rd2">
+      <div class="test-quote">"</div>
+      <div class="test-stars">
+        <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
+      </div>
+      <p class="test-text">The bistecca for two was a revelation — I've eaten in countless fine dining establishments and this stands among the very best. Worth every penny and every mile to get here.</p>
+      <div class="test-author">
+        <div class="test-avatar">R</div>
+        <div>
+          <div class="test-name">Roberto Delgado</div>
+          <div class="test-loc">Milan, Italy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <a class="f-logo" href="#">OSTERIA</a>
+      <span class="f-logo-sub">Fine Italian Dining</span>
+      <p class="f-desc">A Tuscan family tradition — bringing the warmth, flavour and soul of Italian cooking to every table since 1994.</p>
+      <div class="f-socials">
+        <a href="#" class="f-soc">ig</a>
+        <a href="#" class="f-soc">fb</a>
+        <a href="#" class="f-soc">tw</a>
+        <a href="#" class="f-soc">yt</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Reservations</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Experiences</h4>
+      <ul>
+        <li><a href="#">Private Dining</a></li>
+        <li><a href="#">Wine Cellar</a></li>
+        <li><a href="#">Live Music</a></li>
+        <li><a href="#">Cooking Classes</a></li>
+        <li><a href="#">Gift Vouchers</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="#">24 Via della Vigna</a></li>
+        <li><a href="#">Florence, 50123</a></li>
+        <li><a href="#">+1 (555) 204-8890</a></li>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="b4dcd1d8d8dbf4dbc7c0d1c6ddd59ad7db">[email&#160;protected]</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="f-copy">© 2025 <span>OSTERIA</span> — All rights reserved. Crafted with love and olive oil.</p>
+    <div class="f-awards">
+      <span class="f-award">★★ Michelin</span>
+      <span class="f-award">Wine Spectator</span>
+      <span class="f-award">Gambero Rosso</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Menu tabs
+  document.querySelectorAll('.m-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 }).observe(el);
+  });
+
+</script>
+</body>
+</html>
